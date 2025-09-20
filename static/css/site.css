@@ -1,0 +1,3 @@
+/* Minimal styles; keep Bootstrap in charge */
+:root { scroll-behavior: smooth; }
+.card-img-top { object-fit: cover; height: 180px; }

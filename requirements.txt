@@ -1,0 +1,7 @@
+Flask==3.0.3
+SQLAlchemy==2.0.32
+gunicorn==22.0.0
+alembic==1.13.*
+sqlalchemy>=2.0,<2.1
+psycopg2-binary  # (ან psycopg[binary] და შესაბამისად URL-ში +psycopg)
+python-dotenv

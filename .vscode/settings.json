@@ -1,0 +1,43 @@
+{
+  // --- Python ---
+  "python.defaultInterpreterPath": "/var/www/pyshop/.venv/bin/python",
+  "python.analysis.typeCheckingMode": "basic",
+  "editor.formatOnSave": true,
+
+  // Code Actions on Save
+  "editor.codeActionsOnSaveMode": "explicit",
+  "editor.codeActionsOnSave": {
+  "source.fixAll": "explicit"
+  },
+
+  // per-language formatter for Python (არ არის სავალდებულო)
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+
+  // Default formatters
+  "[html]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[jinja-html]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[css]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+
+  // --- Flask templates (Jinja) ---
+  "files.associations": {
+    "templates/**/*.html": "jinja-html"
+  },
+
+  "emmet.includeLanguages": {
+    "jinja-html": "html"
+  },
+  "html.validate.scripts": true,
+  "html.validate.styles": true,
+  "htmlhint.enable": true,
+  // --- Ruff ---
+  "ruff.organizeImports": true,
+  "ruff.lint.enable": true,
+
+  // --- General ---
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "html-validate.languages": ["html", "jinja-html"]
+}

@@ -1,0 +1,24 @@
+name: Migrations CI
+on:
+  push: { branches: [ main ] }
+  pull_request: { branches: [ main ] }
+jobs:
+  alembic-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install deps
+        run: |
+          python -m venv venv
+          source venv/bin/activate
+          pip install -U pip
+          pip install alembic==1.13.* sqlalchemy psycopg2-binary python-dotenv
+      - name: Check migrations
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          source venv/bin/activate
+          make -f Makefile mig-check PYSHOP_ROOT=${{ github.workspace }}

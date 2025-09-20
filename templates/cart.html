@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}კალათა · PyShop{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">კალათა</h1>
+<form action="{{ url_for('update_cart') }}" method="post">
+<table class="table align-middle">
+  <thead><tr><th>პროდუქტი</th><th style="width:120px;">რაოდენობა</th><th class="text-end">თანხა</th><th></th></tr></thead>
+  <tbody>
+  {% for it in items %}
+    <tr>
+      <td>{{ it.product.title }}</td>
+      <td><input type="number" min="1" name="qty_{{ it.product.id }}" value="{{ it.qty }}" class="form-control"></td>
+      <td class="text-end">{{ it.line_total|round(2) }} €</td>
+      <td>
+        <form action="{{ url_for('remove_from_cart', pid=it.product.id) }}" method="post">
+          <button class="btn btn-sm btn-outline-danger">წაშლა</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr><th colspan="2" class="text-end">ჯამი:</th><th class="text-end">{{ subtotal|round(2) }} €</th><th></th></tr>
+  </tfoot>
+</table>
+<div class="d-flex gap-2">
+  <button class="btn btn-outline-secondary" type="submit">განახლება</button>
+  <a class="btn btn-primary" href="{{ url_for('catalog') }}">გაგრძელება</a>
+</div>
+</form>
+{% endblock %}

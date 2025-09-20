@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}შესვლა · PyShop{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">შესვლა</h1>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">
+    {{ form.email.label(class="form-label") }}
+    {{ form.email(class="form-control", placeholder="you@example.com") }}
+  </div>
+  <div class="mb-3">
+    {{ form.password.label(class="form-label") }}
+    {{ form.password(class="form-control") }}
+  </div>
+  <button class="btn btn-primary">{{ form.submit.label.text }}</button>
+</form>
+{% endblock %}

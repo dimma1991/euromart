@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ka">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}PyShop{% endblock %}</title>
+    <meta
+      name="description"
+      content="{% block meta_description %}PyShop — ონლაინ მაღაზია{% endblock %}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}"
+    />
+
+    <!-- App styles -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/site.css') }}"
+    />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+      <div class="container">
+        <a
+          class="navbar-brand d-flex align-items-center gap-2"
+          href="{{ url_for('home') }}"
+        >
+          <img
+            src="{{ url_for('static', filename='img/logo.png') }}"
+            alt="Logo"
+            height="36"
+          />
+          <span class="fw-semibold">PyShop</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#topNav"
+          aria-controls="topNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="topNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('home') }}">მთავარი</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('catalog') }}">კატალოგი</a>
+            </li>
+          </ul>
+          <form
+            class="d-flex"
+            role="search"
+            action="{{ url_for('catalog') }}"
+            method="get"
+          >
+            <input
+              class="form-control me-2"
+              type="search"
+              name="q"
+              placeholder="ძიება…"
+              value="{{ q|default('') }}"
+              aria-label="Search"
+            />
+            <button class="btn btn-outline-primary" type="submit">Ok</button>
+          </form>
+          <ul class="navbar-nav ms-3">
+            {% if current_user.is_authenticated %}
+            <li class="nav-item">
+              <span class="nav-link disabled">{{ current_user.email }}</span>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('logout') }}">გასვლა</a>
+            </li>
+            {% else %}
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('login') }}">შესვლა</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('register') }}"
+                >რეგისტრაცია</a
+              >
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="py-4">
+      <div class="container">
+        {% with messages = get_flashed_messages() %} {% if messages %}
+        <div class="alert alert-info" role="status">
+          {{ messages|join(', ') }}
+        </div>
+        {% endif %} {% endwith %} {% block content %}{% endblock %}
+      </div>
+    </main>
+
+    <footer class="border-top py-4 mt-5">
+      <div class="container text-muted small">© {{ 2025 }} PyShop</div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

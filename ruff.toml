@@ -1,0 +1,19 @@
+line-length = 100
+target-version = "py311"
+
+[lint]
+# საბაზისო ჯგუფები (flake8 + import sort + ცოტა მეტიც)
+select = [
+  "E", "F", "W",  # pycodestyle/pyflakes
+  "I",            # isort (import sorting)
+  "B",            # flake8-bugbear
+  "UP",           # pyupgrade
+  "SIM"           # ამარტივებელი რეფაქტორინგები
+]
+ignore = [
+  "E501"         # ხაზის სიგრძე — ამას formatter გამოასწორებს
+]
+
+[format]
+quote-style = "double"
+indent-style = "space"

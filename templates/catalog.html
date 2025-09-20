@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}კატალოგი · PyShop{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <aside class="col-md-3">
+    <div class="list-group">
+      <a class="list-group-item list-group-item-action {% if not active_cat %}active{% endif %}" href="{{ url_for('catalog') }}">ყველა კატეგორია</a>
+      {% for c in categories %}
+      <a class="list-group-item list-group-item-action {% if active_cat==c.slug %}active{% endif %}" href="{{ url_for('catalog', cat=c.slug) }}">{{ c.name }}</a>
+      {% endfor %}
+    </div>
+  </aside>
+  <section class="col-md-9">
+    <div class="row g-3">
+      {% for p in products %}
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card h-100">
+          <img class="card-img-top" src="{{ p.image_url or url_for('static', filename='img/placeholder.svg') }}" alt="">
+          <div class="card-body d-flex flex-column">
+            <h3 class="h6 card-title"><a href="{{ url_for('product_detail', pid=p.id) }}" class="stretched-link text-decoration-none">{{ p.title }}</a></h3>
+            <div class="mt-auto fw-semibold">{{ (p.ge_target_price_eur or 0)|round(2) }} €</div>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="col-12"><div class="alert alert-secondary">ვერაფერი მოიძებნა.</div></div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

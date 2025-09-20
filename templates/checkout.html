@@ -1,0 +1,24 @@
+{% extends "base.html" %} {% block title %}გადახდა · EuroMart{% endblock %} {%
+block content %}
+<h3 class="mb-3">შეკვეთის ფორმა</h3>
+<form method="post" class="row g-3" action="{{ url_for('checkout') }}">
+  <div class="col-md-6">
+    <label class="form-label">სახელი და გვარი</label>
+    <input class="form-control" name="name" required />
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">ელ. ფოსტა</label>
+    <input class="form-control" type="email" name="email" required />
+  </div>
+  <div class="col-12">
+    <label class="form-label">მისამართი</label>
+    <textarea class="form-control" rows="3" name="address" required></textarea>
+  </div>
+  <div class="col-12 d-flex gap-2">
+    <a href="{{ url_for('view_cart') }}" class="btn btn-outline-secondary"
+      >უკან</a
+    >
+    <button class="btn btn-success">შეკვეთის დადასტურება</button>
+  </div>
+</form>
+{% endblock %}
